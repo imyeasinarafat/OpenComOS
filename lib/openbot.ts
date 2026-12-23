@@ -59,6 +59,45 @@ export async function callOpenBotTool(name: string, args: Record<string, unknown
 }
 
 /**
+ * Raw OpenAI-compatible completion through the runtime, for callers that
+ * need structured output (e.g. business plan generation). Throws
+ * OpenBotNotConfiguredError when no runtime is configured.
+ */
+export async function openBotComplete(
+  messages: { role: string; content: string }[],
+): Promise<string> {
+  const chatUrl = process.env.OPENBOT_CHAT_URL;
+  if (!chatUrl && !process.env.OPENBOT_MCP_URL) throw new OpenBotNotConfiguredError();
+
+  if (chatUrl) {
+    const res = await fetch(chatUrl, {
+      method: "POST",
+      headers: { "content-type": "application/json", ...authHeaders() },
+      body: JSON.stringify({
+        model: process.env.OPENCOMOS_MODEL ?? "default",
+        messages,
+      }),
+      signal: AbortSignal.timeout(120_000),
+    });
+    if (!res.ok) {
+      throw new Error(`OpenBot chat endpoint responded ${res.status} ${res.statusText}`);
+    }
+    const json = (await res.json()) as {
+      choices?: { message?: { content?: string } }[];
+    };
+    const content = json.choices?.[0]?.message?.content;
+    if (!content) throw new Error("OpenBot chat endpoint returned no content");
+    return content;
+  }
+
+  // MCP fallback: concatenate into a single chat tool call.
+  const result = await callOpenBotTool("chat", {
+    message: messages.map((m) => `${m.role}: ${m.content}`).join("\n\n"),
+  });
+  return typeof result === "string" ? result : JSON.stringify(result);
+}
+
+/**
  * Group chat: send one user message to the whole roster via an
  * OpenAI-compatible endpoint served by the OpenBot runtime.
  */

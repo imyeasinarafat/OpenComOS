@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Newsreader, Inter } from "next/font/google";
 import "./globals.css";
+import { Sidebar } from "@/app/components/Sidebar";
 
 // Both fonts are downloaded and self-hosted at build time by next/font.
 // No CDN calls at runtime; both are SIL Open Font License.
@@ -21,7 +22,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "OpenComOS — Personal Company OS",
   description:
-    "An editorial workspace where a team of AI agents runs company operations, with a full audit trail.",
+    "A left-panel workspace where AI agents run your company: group chat, GitHub operations, business launch plans, and a full audit trail.",
 };
 
 export default function RootLayout({
@@ -29,7 +30,14 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${newsreader.variable} ${inter.variable}`}>
-      <body className="font-body antialiased">{children}</body>
+      <body className="font-body antialiased">
+        <div className="flex h-dvh overflow-hidden">
+          <Sidebar />
+          <main className="flex h-dvh min-w-0 flex-1 flex-col overflow-hidden">
+            {children}
+          </main>
+        </div>
+      </body>
     </html>
   );
 }
