@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+
+# env & secrets
+.env
+.env.local
+.env.production
+
+# runtime data (audit log lives here)
+data/
+
+# vendor submodule working tree
+vendor/openbot/
+
+# misc
+*.tsbuildinfo
+.DS_Store
+npm-debug.log*

@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #faf9f6;
+  --ink: #1c1a17;
+  --ink-soft: #57534a;
+  --rule: #e5e1d8;
+  --accent: #9a3412;
+}
+
+html {
+  color: var(--ink);
+}
+
+body {
+  background: var(--paper);
+}
+
+.font-editorial {
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+}
+
+.font-body {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+.rule {
+  border-color: var(--rule);
+}
+
+.text-soft {
+  color: var(--ink-soft);
+}
+
+.text-accent {
+  color: var(--accent);
+}

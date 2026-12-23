@@ -1,0 +1,33 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      # Inside the compose network, reach the OpenBot container directly.
+      OPENBOT_MCP_URL: ${OPENBOT_MCP_URL:-http://openbot:3210/mcp}
+    volumes:
+      - os-data:/app/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  # Optional profile: enable with `docker compose --profile agents up`
+  # Requires ./scripts/setup-openbot.sh to have been run (submodule present).
+  openbot:
+    build: ./vendor/openbot
+    profiles:
+      - agents
+    volumes:
+      - openbot-config:/config
+      - openbot-work:/work
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  os-data:
+  openbot-config:
+  openbot-work:
