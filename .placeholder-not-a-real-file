@@ -1,0 +1,5 @@
+const DEFAULT_ROSTER: AgentDef[] = [
+  { name: "Operations", role: "Runs daily company operations" },
+  { name: "Research", role: "Market and competitor research" },
+  { name: "Engineering", role: "Code, builds and pull requests" },
+];
