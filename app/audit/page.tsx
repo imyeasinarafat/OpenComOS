@@ -37,44 +37,47 @@ export default function AuditPage() {
   }, [load]);
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12">
-      <h1 className="font-editorial text-3xl">Audit trail</h1>
-      <p className="text-soft mt-2 text-sm">
-        Append-only log of every action taken through the OS. Live view
-        refreshes every 3 seconds; the backing file is <code>data/audit.jsonl</code>.
-      </p>
+    <div className="page-scroll h-full overflow-y-auto px-10 py-12">
+      <div className="mx-auto max-w-4xl">
+        <p className="text-accent text-xs tracking-widest uppercase">Audit</p>
+        <h1 className="font-editorial mt-3 text-4xl">Audit trail</h1>
+        <p className="text-soft mt-3 text-sm">
+          Append-only log of every action taken through the OS. Live view
+          refreshes every 3 seconds; the backing file is <code>data/audit.jsonl</code>.
+        </p>
 
-      {error && <p className="mt-4 text-red-700">{error}</p>}
+        {error && <p className="mt-4 text-red-700">{error}</p>}
 
-      <table className="rule mt-6 w-full border-collapse text-left text-sm">
-        <thead>
-          <tr className="rule border-b">
-            <th className="py-2 pr-4 font-medium">Time</th>
-            <th className="py-2 pr-4 font-medium">Kind</th>
-            <th className="py-2 pr-4 font-medium">Actor</th>
-            <th className="py-2 font-medium">Detail</th>
-          </tr>
-        </thead>
-        <tbody>
-          {events.length === 0 && !error && (
-            <tr>
-              <td colSpan={4} className="text-soft py-6 text-center italic">
-                No events yet.
-              </td>
+        <table className="rule mt-6 w-full border-collapse text-left text-sm">
+          <thead>
+            <tr className="rule border-b">
+              <th className="py-2 pr-4 font-medium">Time</th>
+              <th className="py-2 pr-4 font-medium">Kind</th>
+              <th className="py-2 pr-4 font-medium">Actor</th>
+              <th className="py-2 font-medium">Detail</th>
             </tr>
-          )}
-          {events.map((e, i) => (
-            <tr key={i} className="rule border-b align-top">
-              <td className="text-soft py-2 pr-4 whitespace-nowrap">
-                {new Date(e.ts).toLocaleTimeString()}
-              </td>
-              <td className="text-accent py-2 pr-4 font-medium">{e.kind}</td>
-              <td className="py-2 pr-4">{e.actor}</td>
-              <td className="text-soft py-2 break-all">{describe(e.detail)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </main>
+          </thead>
+          <tbody>
+            {events.length === 0 && !error && (
+              <tr>
+                <td colSpan={4} className="text-soft py-6 text-center italic">
+                  No events yet.
+                </td>
+              </tr>
+            )}
+            {events.map((e, i) => (
+              <tr key={i} className="rule border-b align-top">
+                <td className="text-soft py-2 pr-4 whitespace-nowrap">
+                  {new Date(e.ts).toLocaleTimeString()}
+                </td>
+                <td className="text-accent py-2 pr-4 font-medium">{e.kind}</td>
+                <td className="py-2 pr-4">{e.actor}</td>
+                <td className="text-soft py-2 break-all">{describe(e.detail)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 }
